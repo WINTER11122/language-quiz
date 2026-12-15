@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f4f5f7">
+<title>日语自主练习｜で と に（动作场所・存在场所）</title>
+<style>
+  :root{
+    --bg:#f4f5f7;
+    --card:#ffffff;
+    --ink:#1f2937;
+    --sub:#6b7280;
+    --line:#e5e7eb;
+    --blue:#2563eb;
+    --green:#15803d;
+    --red:#dc2626;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16px;
+    line-height:1.7;
+    padding:16px 14px 36px;
+    -webkit-text-size-adjust:100%;
+  }
+  [hidden]{display:none !important;}
+  .wrap{max-width:560px;margin:0 auto;}
+
+  header{margin-bottom:14px;}
+  h1{
+    font-size:20px;
+    line-height:1.5;
+    margin:0 0 4px;
+    letter-spacing:.2px;
+  }
+  .sub{margin:0;font-size:13px;color:var(--sub);}
+
+  .goal{
+    background:var(--card);
+    border-radius:14px;
+    padding:14px 16px;
+    box-shadow:0 1px 2px rgba(15,23,42,.06);
+    margin-bottom:12px;
+  }
+  .goal h2{
+    font-size:14px;
+    margin:0 0 8px;
+    color:var(--blue);
+    letter-spacing:.5px;
+  }
+  .goal p{margin:0 0 8px;font-size:14px;color:#374151;}
+  .goal p:last-child{margin-bottom:0;}
+  .rule{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    margin:0 0 10px;
+    padding:0;
+    list-style:none;
+  }
+  .rule li{
+    font-size:14px;
+    background:#f8fafc;
+    border-radius:10px;
+    padding:8px 10px;
+    color:#334155;
+  }
+  .rule b{color:var(--blue);}
+  .eg{font-size:14px;color:#475569;}
+  .eg .hl{color:var(--blue);font-weight:700;}
+
+  .bar{
+    position:sticky;
+    top:0;
+    z-index:5;
+    background:rgba(244,245,247,.94);
+    backdrop-filter:blur(6px);
+    padding:8px 4px 6px;
+    margin-bottom:2px;
+  }
+  .bar-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:13px;
+    color:var(--sub);
+    margin-bottom:6px;
+  }
+  .bar-top #progress{font-weight:700;color:var(--blue);}
+  .track{height:6px;background:#e2e8f0;border-radius:999px;overflow:hidden;}
+  #fill{height:100%;width:0;background:linear-gradient(90deg,#60a5fa,#2563eb);border-radius:999px;transition:width .25s ease;}
+
+  .card{
+    background:var(--card);
+    border-radius:14px;
+    padding:14px 14px 12px;
+    margin:12px 0;
+    box-shadow:0 1px 2px rgba(15,23,42,.06);
+    scroll-margin-top:70px;
+  }
+  .card.flash{animation:flash 1.4s ease;}
+  @keyframes flash{
+    0%,100%{box-shadow:0 1px 2px rgba(15,23,42,.06);}
+    30%{box-shadow:0 0 0 3px #fca5a5;}
+  }
+  .card-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:8px;
+  }
+  .num{font-size:13px;font-weight:700;color:var(--blue);}
+  .tag{
+    font-size:12px;
+    color:var(--sub);
+    background:#f3f4f6;
+    border-radius:999px;
+    padding:2px 10px;
+    white-space:nowrap;
+  }
+  .stem{
+    font-size:17px;
+    line-height:2.1;
+    margin:2px 0 12px;
+    word-break:normal;
+  }
+  .blank{
+    display:inline-block;
+    min-width:2.4em;
+    border-bottom:2px dashed #94a3b8;
+    text-align:center;
+    color:#1d4ed8;
+    font-weight:700;
+    margin:0 3px;
+    border-radius:4px 4px 0 0;
+  }
+  .blank.filled{
+    border-bottom-color:#2563eb;
+    background:#eff6ff;
+  }
+
+  .opts{list-style:none;margin:0;padding:0;}
+  .opt{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    border:1.5px solid var(--line);
+    border-radius:12px;
+    padding:11px 12px;
+    margin-bottom:8px;
+    background:#fff;
+    cursor:pointer;
+    transition:border-color .15s,background .15s,transform .08s;
+  }
+  .opt:last-child{margin-bottom:0;}
+  .opt:active{transform:scale(.995);}
+  .opt .badge{
+    flex:0 0 24px;
+    height:24px;
+    line-height:21px;
+    text-align:center;
+    border:1.5px solid #cbd5e1;
+    border-radius:50%;
+    font-size:13px;
+    font-weight:700;
+    color:#64748b;
+    background:#fff;
+  }
+  .opt .opt-text{flex:1;font-size:16px;color:#111827;}
+  .opt .mark{width:18px;text-align:center;font-weight:700;font-size:15px;}
+
+  .opt.selected{border-color:var(--blue);background:#eff4ff;}
+  .opt.selected .badge{border-color:var(--blue);background:var(--blue);color:#fff;}
+  .opt.selected .opt-text{color:#1e40af;font-weight:600;}
+
+  .opt.correct{border-color:var(--green);background:#eefaf1;}
+  .opt.correct .badge{border-color:var(--green);background:var(--green);color:#fff;}
+  .opt.correct .mark{color:var(--green);}
+
+  .opt.wrong{border-color:var(--red);background:#fff1f1;}
+  .opt.wrong .badge{border-color:var(--red);background:var(--red);color:#fff;}
+  .opt.wrong .mark{color:var(--red);}
+
+  #questions.locked .opt{cursor:default;}
+
+  .fb{
+    margin-top:12px;
+    background:#f8fafc;
+    border:1px solid #e8edf3;
+    border-radius:12px;
+    padding:12px;
+    font-size:14px;
+    line-height:1.75;
+  }
+  .fb-point{
+    margin:0 0 8px;
+    font-weight:600;
+    color:#0f172a;
+    background:#fff7ed;
+    border-left:3px solid #f59e0b;
+    padding:6px 10px;
+    border-radius:0 8px 8px 0;
+  }
+  .fb-line{margin:0 0 8px;font-weight:600;}
+  .fb-line.good{color:var(--green);}
+  .fb-line.bad{color:#b91c1c;}
+  .fb-why{list-style:none;margin:0 0 10px;padding:0;}
+  .fb-why li{
+    padding:7px 9px;
+    border-radius:9px;
+    margin-bottom:6px;
+    background:#fff;
+    border:1px solid #eef2f7;
+  }
+  .fb-why li:last-child{margin-bottom:0;}
+  .fb-why .w-head{display:block;font-weight:700;font-size:14px;}
+  .fb-why .w-ok .w-head{color:var(--green);}
+  .fb-why .w-ng .w-head{color:#9ca3af;}
+  .fb-why li.w-ok{background:#f2fbf5;border-color:#cdebd7;}
+  .fb-why .w-body{display:block;color:#4b5563;font-size:13.5px;}
+  .fb-why .mine{
+    display:inline-block;
+    font-size:11px;
+    color:#1e40af;
+    background:#e0ecff;
+    border-radius:999px;
+    padding:0 8px;
+    margin:2px 0;
+  }
+  .fb-tr{margin:0;color:var(--sub);font-size:13.5px;}
+
+  .alert{
+    margin:12px 0 0;
+    background:#fff7ed;
+    border:1px solid #fed7aa;
+    color:#b45309;
+    border-radius:12px;
+    padding:11px 12px;
+    font-size:14px;
+    font-weight:600;
+  }
+
+  button{
+    font-family:inherit;
+    font-size:16px;
+    border:none;
+    border-radius:12px;
+    padding:14px 16px;
+    width:100%;
+    cursor:pointer;
+    transition:opacity .15s,transform .08s;
+  }
+  button:active{transform:scale(.995);}
+  .primary{
+    background:var(--blue);
+    color:#fff;
+    font-weight:700;
+    margin-top:14px;
+    box-shadow:0 2px 8px rgba(37,99,235,.25);
+  }
+  .ghost{
+    background:#fff;
+    color:#1f2937;
+    border:1.5px solid #cbd5e1;
+    font-weight:600;
+  }
+  .actions{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-top:14px;
+  }
+
+  .result{
+    background:var(--card);
+    border-radius:14px;
+    padding:16px;
+    margin-top:14px;
+    box-shadow:0 1px 2px rgba(15,23,42,.06);
+    text-align:center;
+    scroll-margin-top:70px;
+  }
+  .score{
+    margin:0 0 6px;
+    display:flex;
+    align-items:baseline;
+    justify-content:center;
+    gap:6px;
+  }
+  .score-label{font-size:14px;color:var(--sub);font-weight:600;}
+  .score-num{font-size:34px;font-weight:800;color:var(--blue);line-height:1;}
+  .score-total{font-size:16px;color:var(--sub);font-weight:600;}
+  .score-note{margin:0;font-size:13.5px;color:var(--sub);}
+
+  footer{
+    margin-top:22px;
+    text-align:center;
+    font-size:12px;
+    color:#9ca3af;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>で と に：动作场所・存在场所</h1>
+    <p class="sub">初级日语・手机端自主练习（共 5 题，每题 1 分）</p>
+  </header>
+
+  <section class="goal">
+    <h2>学习目标</h2>
+    <p>能根据谓语动词选择表示场所的「で」或「に」，说清楚"在哪里做什么"和"哪里有什么"。</p>
+    <ul class="rule">
+      <li><b>动作场所＋で</b>：読む・食べる・待つ・買う 等动作动词。</li>
+      <li><b>存在场所＋に</b>：います・あります 等存在动词。</li>
+    </ul>
+    <p class="eg">例：図書館<span class="hl">で</span>本を読みます。（动作）／図書館<span class="hl">に</span>学生がいます。（存在）</p>
+  </section>
+
+  <div class="bar">
+    <div class="bar-top">
+      <span id="roundInfo">第 1 轮・共 5 题</span>
+      <span id="progress">已答 0 / 5</span>
+    </div>
+    <div class="track"><div id="fill"></div></div>
+  </div>
+
+  <div id="questions"></div>
+
+  <div id="alert" class="alert" hidden></div>
+
+  <button id="submitBtn" class="primary">交卷</button>
+
+  <div id="result" class="result" hidden></div>
+
+  <div id="actions" class="actions" hidden>
+    <button id="retryWrong" class="ghost">只练错题</button>
+    <button id="restart" class="ghost">全部重做</button>
+  </div>
+
+  <footer>离线可用・不登录・不收集任何个人信息</footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var QUESTIONS = [
+    {
+      id: 'q1',
+      tag: '理解 ①',
+      stem: 'つくえの上<BLANK1>えんぴつが３本あります。',
+      options: ['で', 'に', 'を', 'から'],
+      answer: 1,
+      point: '「あります」表示"有、存在"，存在的场所用「に」。',
+      why: [
+        '「で」表示动作进行的场所，如「つくえの上で勉強します」。「あります」不是动作，用「で」不合适。',
+        '「に」表示人或物存在的场所，与「あります」搭配，正确。',
+        '「を」标记动作的对象（宾语）。这里「えんぴつが」已经用「が」标记，不能再用「を」。',
+        '「から」表示起点"从…"，如「駅から歩きます」，与"存在"无关。'
+      ],
+      tr: '桌子上有三支铅笔。'
+    },
+    {
+      id: 'q2',
+      tag: '理解 ②',
+      stem: 'きのうの夜、わたしは自分の部屋<BLANK1>日本のアニメを見ました。',
+      options: ['に', 'へ', 'を', 'で'],
+      answer: 3,
+      point: '「見ます」是动作，动作进行的场所用「で」。',
+      why: [
+        '「に」表示存在场所、到达点或时间点。「部屋に見ました」不成立，不能表示动作场所。',
+        '「へ」表示移动的方向，如「部屋へ帰ります」。「見ました」不是移动，用「へ」不通。',
+        '「を」标记宾语，而「アニメを」已经用过，一个宾语不能带两个「を」。',
+        '「で」表示动作进行的场所，「見ます」是动作，正确。'
+      ],
+      tr: '昨天晚上，我在自己的房间看了日本的动画片。'
+    },
+    {
+      id: 'q3',
+      tag: '情境 ①',
+      stem: '（駅で）「田中さんはどこですか。」「今、ホーム<BLANK1>電車を待っていますよ。」',
+      options: ['で', 'に', 'を', 'まで'],
+      answer: 0,
+      point: '「待っています」是动作，动作进行的场所用「で」。',
+      why: [
+        '「待つ」是动作，动作进行的场所用「で」，正确。',
+        '「に」表示存在或到达点，如「ホームにいます」。但「待っています」是动作的持续，场所要用「で」。',
+        '「を」标记宾语，「電車を」已经用了。',
+        '「まで」表示终点"到…为止"，如「駅まで歩きます」，这里说的是动作发生的地点。'
+      ],
+      tr: '（在车站）"田中在哪里？""他现在在站台等电车呢。"'
+    },
+    {
+      id: 'q4',
+      tag: '情境 ②',
+      stem: 'わたしの町では、駅の前<BLANK1>古い本屋があります。わたしはよくその本屋<BLANK2>本を買います。',
+      options: ['に／に', 'で／で', 'に／で', 'で／に'],
+      answer: 2,
+      point: '两个空一"存在"一"动作"：「あります」→に，「買います」→で。',
+      why: [
+        '第一个空正确（あります→に），但第二个空错：「本屋に本を買います」不自然，買う是动作，要用「で」。',
+        '第一个空错：「駅の前で古い本屋があります」不自然，あります表存在，场所用「に」。',
+        '存在用「に」，动作用「で」，两个空都合适，正确。',
+        '两个空都反了：存在场所误用「で」，动作场所误用「に」。'
+      ],
+      tr: '在我们镇上，车站前面有一家旧书店。我常在那家书店买书。'
+    },
+    {
+      id: 'q5',
+      tag: '迁移（新场景）',
+      stem: '先週、友だちと旅行に行きました。ゆうべは温泉のホテル<BLANK1>ゆっくり休みました。ホテルの近く<BLANK2>小さい川があります。',
+      options: ['で／で', 'で／に', 'に／で', 'に／に'],
+      answer: 1,
+      point: '「休みました」是动作→で；「川があります」是存在→に。',
+      why: [
+        '第一个空正确（休みました是动作→で），但第二个空错：あります表存在，要用「に」。',
+        '休む是动作→「で」；川があります是存在→「に」，正确。',
+        '两个空都反了：「ホテルにゆっくり休みました」不自然，「川がであります」更不成立。',
+        '第一个空错：休む是动作，场所要用「で」。'
+      ],
+      tr: '上周我和朋友去旅行了。昨晚在温泉旅馆好好休息了一下。旅馆附近有一条小河。'
+    }
+  ];
+
+  var LETTERS = ['A', 'B', 'C', 'D'];
+
+  var state = {
+    round: [0, 1, 2, 3, 4],
+    answers: {},
+    submitted: false,
+    roundNo: 1
+  };
+
+  var elQ = document.getElementById('questions');
+  var elProgress = document.getElementById('progress');
+  var elRoundInfo = document.getElementById('roundInfo');
+  var elFill = document.getElementById('fill');
+  var elAlert = document.getElementById('alert');
+  var elSubmit = document.getElementById('submitBtn');
+  var elResult = document.getElementById('result');
+  var elActions = document.getElementById('actions');
+  var elRetry = document.getElementById('retryWrong');
+  var elRestart = document.getElementById('restart');
+
+  function stemHTML(stem) {
+    return stem.replace(/<BLANK(\d)>/g, '<span class="blank" data-blank="$1"></span>');
+  }
+
+  function cardHTML(qi, idx) {
+    var q = QUESTIONS[qi];
+    var chosen = state.answers[qi];
+    var opts = q.options.map(function (opt, oi) {
+      var cls = 'opt';
+      var mark = '';
+      if (state.submitted) {
+        if (oi === q.answer) { cls += ' correct'; mark = '✓'; }
+        if (chosen === oi) {
+          if (oi === q.answer) { cls += ' picked'; }
+          else { cls += ' wrong'; mark = '✗'; }
+        }
+      } else if (chosen === oi) {
+        cls += ' selected';
+      }
+      return '<li class="' + cls + '" data-oi="' + oi + '" role="radio" aria-checked="' +
+        (chosen === oi) + '" tabindex="0">' +
+        '<span class="badge">' + LETTERS[oi] + '</span>' +
+        '<span class="opt-text">' + opt + '</span>' +
+        '<span class="mark">' + mark + '</span></li>';
+    }).join('');
+
+    return '<section class="card" id="card-' + qi + '" data-qi="' + qi + '">' +
+      '<div class="card-head"><span class="num">第 ' + (idx + 1) + ' 题</span>' +
+      '<span class="tag">' + q.tag + '</span></div>' +
+      '<p class="stem">' + stemHTML(q.stem) + '</p>' +
+      '<ul class="opts" role="radiogroup" aria-label="第 ' + (idx + 1) + ' 题选项">' + opts + '</ul>' +
+      '<div class="fb" hidden></div>' +
+      '</section>';
+  }
+
+  function feedbackHTML(qi) {
+    var q = QUESTIONS[qi];
+    var chosen = state.answers[qi];
+    var ok = chosen === q.answer;
+    var head;
+    if (ok) {
+      head = '<p class="fb-line good">你的选择：' + LETTERS[chosen] + '. ' +
+        q.options[chosen] + ' ✓ 正确</p>';
+    } else {
+      head = '<p class="fb-line bad">你的选择：' + LETTERS[chosen] + '. ' +
+        q.options[chosen] + ' ✗　正确答案：' + LETTERS[q.answer] + '. ' +
+        q.options[q.answer] + ' ✓</p>';
+    }
+    var why = q.why.map(function (txt, oi) {
+      var isAns = oi === q.answer;
+      var mine = (oi === chosen) ? '<span class="mine">你的选择</span>' : '';
+      return '<li class="' + (isAns ? 'w-ok' : 'w-ng') + '">' +
+        '<span class="w-head">' + LETTERS[oi] + '. ' + q.options[oi] +
+        (isAns ? ' ✓' : ' ✗') + '</span>' + mine +
+        '<span class="w-body">' + txt + '</span></li>';
+    }).join('');
+
+    return '<p class="fb-point">正确依据：' + q.point + '</p>' +
+      head +
+      '<ul class="fb-why">' + why + '</ul>' +
+      '<p class="fb-tr">参考译文：' + q.tr + '</p>';
+  }
+
+  function fillBlanks() {
+    var cards = elQ.querySelectorAll('.card');
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      var qi = Number(card.getAttribute('data-qi'));
+      var ci = state.answers[qi];
+      var opt = (ci === undefined) ? null : QUESTIONS[qi].options[ci];
+      var parts = opt ? opt.split('／') : [];
+      var blanks = card.querySelectorAll('.blank');
+      for (var k = 0; k < blanks.length; k++) {
+        var v = (parts.length > 1) ? parts[k] : (k === 0 ? parts[0] : '');
+        if (!v) { v = ''; }
+        blanks[k].textContent = v;
+        if (v) { blanks[k].classList.add('filled'); }
+        else { blanks[k].classList.remove('filled'); }
+      }
+    }
+  }
+
+  function updateBar() {
+    var total = state.round.length;
+    var done = 0;
+    for (var i = 0; i < state.round.length; i++) {
+      if (state.answers[state.round[i]] !== undefined) { done++; }
+    }
+    elProgress.textContent = '已答 ' + done + ' / ' + total;
+    elRoundInfo.textContent = (state.roundNo > 1 ? '第 ' + state.roundNo + ' 轮（错题重练）' : '第 1 轮') +
+      '・共 ' + total + ' 题';
+    elFill.style.width = (total ? (done / total * 100) : 0) + '%';
+  }
+
+  function render() {
+    var html = '';
+    for (var i = 0; i < state.round.length; i++) {
+      html += cardHTML(state.round[i], i);
+    }
+    elQ.innerHTML = html;
+    fillBlanks();
+
+    if (state.submitted) {
+      elQ.classList.add('locked');
+      var cards = elQ.querySelectorAll('.card');
+      for (var j = 0; j < cards.length; j++) {
+        var qi = Number(cards[j].getAttribute('data-qi'));
+        var fb = cards[j].querySelector('.fb');
+        fb.innerHTML = feedbackHTML(qi);
+        fb.hidden = false;
+      }
+    } else {
+      elQ.classList.remove('locked');
+    }
+    updateBar();
+  }
+
+  function hideAlert() {
+    elAlert.hidden = true;
+    elAlert.textContent = '';
+  }
+
+  function pickOption(qi, oi) {
+    if (state.submitted) { return; }
+    state.answers[qi] = oi;
+    var card = document.getElementById('card-' + qi);
+    if (card) {
+      var opts = card.querySelectorAll('.opt');
+      for (var i = 0; i < opts.length; i++) {
+        var on = Number(opts[i].getAttribute('data-oi')) === oi;
+        if (on) { opts[i].classList.add('selected'); }
+        else { opts[i].classList.remove('selected'); }
+        opts[i].setAttribute('aria-checked', on ? 'true' : 'false');
+      }
+    }
+    fillBlanks();
+    updateBar();
+    hideAlert();
+  }
+
+  elQ.addEventListener('click', function (e) {
+    var li = e.target.closest ? e.target.closest('.opt') : null;
+    if (!li) { return; }
+    if (state.submitted) { return; }
+    var card = li.closest('.card');
+    if (!card) { return; }
+    pickOption(Number(card.getAttribute('data-qi')), Number(li.getAttribute('data-oi')));
+  });
+
+  elQ.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') { return; }
+    var li = e.target.closest ? e.target.closest('.opt') : null;
+    if (!li) { return; }
+    e.preventDefault();
+    li.click();
+  });
+
+  function onSubmit() {
+    if (state.submitted) { return; }
+
+    var missing = [];
+    for (var i = 0; i < state.round.length; i++) {
+      if (state.answers[state.round[i]] === undefined) { missing.push(state.round[i]); }
+    }
+
+    if (missing.length > 0) {
+      var nums = missing.map(function (qi) { return state.round.indexOf(qi) + 1; });
+      elAlert.hidden = false;
+      elAlert.textContent = '还有 ' + missing.length + ' 题没有作答：第 ' + nums.join('、') +
+        ' 题。请补上再交卷。';
+      var target = document.getElementById('card-' + missing[0]);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.classList.add('flash');
+        window.setTimeout(function () { target.classList.remove('flash'); }, 1500);
+      }
+      return;
+    }
+
+    state.submitted = true;
+    hideAlert();
+
+    var total = state.round.length;
+    var score = 0;
+    for (var j = 0; j < state.round.length; j++) {
+      if (state.answers[state.round[j]] === QUESTIONS[state.round[j]].answer) { score++; }
+    }
+
+    render();
+
+    elSubmit.hidden = true;
+    elResult.hidden = false;
+    elResult.innerHTML =
+      '<p class="score"><span class="score-label">' +
+      (state.roundNo > 1 ? '本轮得分' : '得分') + '</span>' +
+      '<span class="score-num">' + score + '</span>' +
+      '<span class="score-total">/ ' + total + '</span></p>' +
+      '<p class="score-note">' +
+      (score === total
+        ? '全部正确！「で」和「に」的区分已经掌握得很稳了。'
+        : '往下看每题解析，再用"只练错题"过一遍。') +
+      '</p>';
+
+    elActions.hidden = false;
+    elRetry.hidden = (score === total);
+
+    elResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function resetCommon() {
+    hideAlert();
+    elResult.hidden = true;
+    elResult.innerHTML = '';
+    elActions.hidden = true;
+    elRetry.hidden = true;
+    elSubmit.hidden = false;
+    state.submitted = false;
+  }
+
+  function retryWrong() {
+    var wrong = [];
+    for (var i = 0; i < state.round.length; i++) {
+      var qi = state.round[i];
+      if (state.answers[qi] !== QUESTIONS[qi].answer) { wrong.push(qi); }
+    }
+    if (wrong.length === 0) { return; }
+
+    state.round = wrong;
+    state.answers = {};
+    state.roundNo = state.roundNo + 1;
+    resetCommon();
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function restartAll() {
+    state.round = [0, 1, 2, 3, 4];
+    state.answers = {};
+    state.roundNo = 1;
+    resetCommon();
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  elSubmit.addEventListener('click', onSubmit);
+  elRetry.addEventListener('click', retryWrong);
+  elRestart.addEventListener('click', restartAll);
+
+  render();
+})();
+</script>
+</body>
+</html>
